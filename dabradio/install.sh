@@ -5,18 +5,11 @@
 installstart $@
 
 pacman -Sy --noconfirm dab-scanner
-
-file=/etc/systemd/system/dab.service
-if [[ ! -e $file ]]; then
-	echo "\
-[Unit]
-Description=DAB Radio metadata
-
-[Service]
-Type=simple
-ExecStart=/srv/http/bash/status-dab.sh
-" > $file
-	systemctl daemon-reload
-fi
+cd $dirbash
+for f in dab.service dab-scan.sh dab-start.sh status-dab.sh; do
+	curl -LO https://github.com/rern/rAudio-addons/dabradio/archive/refs/$f
+done
+mv dab.service /etc/systemd/system
+chmod +x dab* status-dab.sh
 
 installfinish
