@@ -6,18 +6,16 @@
 	}
 	, "r1" : {
 		  "title"       : "rAudio"
-		, "version"     : "20261101"
+		, "version"     : "20261212"
 		, "revision"    : [
-			  "Fix: Playback - Bluetooth buttons"
-			, "Fix: Library - Search - Album track list"
-			, "Fix: Settings - Color"
-			, "Fix: Player - Change Output device"
-			, "Improve: Playback - Streamline volume controls"
-			, "Improve: Playback - Maintain volume level of each device"
-			, "Improve: Networks - Bluetooth - Connect / Disconnect"
-			, "Improve: Features - CamillaDSP - Bluetooth receiver / sender"
-			, "Improve: Features - CamillaDSP - Configuration directory"
-			, "<a href='https://github.com/rern/rAudio/releases' target='_blank'>Change log</a>"
+			  "Fix: Playback - Maintain level of software volume (if set)"
+			, "Fix: Features - Screenoff timer and button on RPi display"
+			, "Fix: Features - CamillaDSP - Saving config larger than 8kB"
+			, "Fix: Features - Volume Limit"
+			, "Fix: Player - Output - Missing Device"
+			, "Fix: System - Broken when Bluetooth disabled"
+			, "Improve: System - Character LCD"
+			, "Improve: Library and Playlist with MphpD, php library for MPD"
 		]
 		, "description" : "Updates for rAudio"
 		, "nouninstall" : 1
