@@ -6,7 +6,7 @@
 	}
 	, "r1" : {
 		  "title"       : "rAudio"
-		, "version"     : "20261212"
+		, "version"     : "20261213"
 		, "revision"    : [
 			  "Fix: Playback - Maintain level of software volume (if set)"
 			, "Fix: Features - Screenoff timer and button on RPi display"
