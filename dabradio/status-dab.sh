@@ -2,8 +2,8 @@
 
 . /srv/http/bash/common.sh
 
-file_label=$dirdabradio/DABlabel.txt # output from dab-start.sh - dab-rtlsdr-3
-file_slide=$dirdabradio/DABslide.jpg # ^^
+file_label=$dirshm/dabradio/DABlabel.txt # output from dab-start.sh - dab-rtlsdr-3
+file_slide=$dirshm/dabradio/DABslide.jpg # ^^
 station=$( < $dirshm/radio )
 
 for i in {0..9}; do
@@ -14,9 +14,10 @@ done
 
 while true; do
 	label=$( < $file_label )
-	[[ $label == $label_prev ]] && continue
+	[[ $label == $label_prev ]] && sleep 2 && continue
 	
 	label_prev=$label
+	artist=
 	artist_title=$( sed -E 's/ - |: /^/' <<< $label )
 	if [[ $artist_title == *^* ]]; then
 		artist=${artist_title/^*}
@@ -24,8 +25,12 @@ while true; do
 	else
 		title=$artist_title
 	fi
-	coverart=$dirdata/online/$( alphaNumeric $label ).jpg
-	cp -f $file_slide $coverart
+	coverart=
+	if [[ -e $file_slide ]]; then
+		file_cover=$dirshm/online/$( alphaNumeric $label ).jpg
+		cp -f $file_slide $file_cover
+		coverart=${file_cover:9} # web path without /srv/http
+	fi
 	STATUS='{
   "Album"     : ""
 , "Artist"    : "'$( quoteEscape $artist )'"
