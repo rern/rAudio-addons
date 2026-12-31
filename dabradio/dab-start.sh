@@ -10,7 +10,7 @@ if [[ $device == 'No supported devices '* ]]; then
 fi
 
 mkdir -p $dirshm/dabradio
-systemctl start dab
+systemctl restart dab
 
 killsubs() {
 	kill $DABPID
@@ -30,7 +30,7 @@ basename $line > $dirshm/radio             # used as album name
 
 dab-rtlsdr-3 \
 	-S $1 \
-	-C $2 \
+	-C $2 -G 80 \
 	-i $dirshm/dabradio \
 	> $MYPIPE &
 DABPID=$!
