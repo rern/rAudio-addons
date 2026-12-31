@@ -5,7 +5,7 @@
 basename $0 .sh > $dirshm/script
 
 echo
-dabscan=$( script /dev/null -qc 'dab-scanner-rtlsdr -C 5A' ) # force capture all std
+dabscan=$( script /dev/null -qc 'dab-scanner-rtlsdr -C 5A -G 80 -d 10 -D 15 -G 80 -d 10 -D 15' ) # force capture all std
 if ! grep -q ^audioservice <<< $dabscan; then
 	echo '
 <a class="cbr cw"> ! </a> No stations found.
@@ -61,5 +61,6 @@ fileyml=/etc/mediamtx/mediamtx.yml
 sed -i '1,/^paths:/ !d' $fileyml
 echo "$list" >> $fileyml
 
-countRadio
-rm -f $dirshm/script /tmp/dabradio
+webradioCount
+chown -R http:http $dirdabradio
+rm -rf $dirshm/script /tmp/dabradio
