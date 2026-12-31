@@ -6,16 +6,16 @@
 	}
 	, "r1" : {
 		  "title"       : "rAudio"
-		, "version"     : "20261213"
+		, "version"     : "20261231"
 		, "revision"    : [
-			  "Fix: Playback - Maintain level of software volume (if set)"
-			, "Fix: Features - Screenoff timer and button on RPi display"
-			, "Fix: Features - CamillaDSP - Saving config larger than 8kB"
-			, "Fix: Features - Volume Limit"
-			, "Fix: Player - Output - Missing Device"
-			, "Fix: System - Broken when Bluetooth disabled"
-			, "Improve: System - Character LCD"
-			, "Improve: Library and Playlist with MphpD, php library for MPD"
+			  "Fix: Playback - Play toggle with Bluetooth buttons and rotary encoder"
+			, "Fix: Color picker setting"
+			, "Fix: Playlist - Saved playlists"
+			, "Fix: Player - No Volume setting"
+			, "Fix: System - USB NTFS drive hot plug"
+			, "Improve: Set volume to 25% if not power off properly"
+			, "Improve: Switch on-board audio and video drivers to <c>vc4-kms-v3d</c>"
+			, "Improve: HDMI - Output audio and video to both ports on RPi 4 and 5"
 		]
 		, "description" : "Updates for rAudio"
 		, "nouninstall" : 1
